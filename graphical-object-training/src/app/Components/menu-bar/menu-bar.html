@@ -1,0 +1,17 @@
+<div class="card">
+  <p-menubar [model]="items" >
+    <div pRipple>
+      <ng-template #start>
+      </ng-template>
+    </div>
+    <ng-template #end>
+      <div class="flex items-center gap-2">
+        <input type="text" pInputText placeholder="Search" class="w-36" />
+        <p-avatar (click)="menu.toggle($event)" image="fabio-sasso-T_YG9paUo5I-unsplash (1).jpg" shape="circle" />
+      </div>
+    </ng-template>
+  </p-menubar>
+</div>
+<div class="card flex justify-center">
+  <p-menu #menu [popup]="true" [model]="profileItems" />
+</div>

@@ -1,0 +1,35 @@
+[[data-source]]
+comment = ""
+database = ""
+driver = "postgres"
+host = "localhost"
+id = "11adb25e-7f3b-4fbd-8b43-d3cdc76cf18d"
+name = "Main postgres"
+port = 5432
+properties = []
+readOnly = false
+savePassword = true
+ssl = "prefer"
+sslCaFile = ""
+sslCertFile = ""
+sslKeyFile = ""
+url = ""
+urlOnly = false
+user = "postgres"
+vendor = ""
+
+[data-source.introspection]
+allDatabases = true
+allSchemas = true
+databases = []
+objectFilter = ""
+schemas = []
+showSystem = false
+showTemplates = false
+
+[data-source.options]
+defaultSchema = ""
+singleDatabase = false
+startupScript = ""
+timeZone = ""
+transaction = "auto"

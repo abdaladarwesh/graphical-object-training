@@ -1,0 +1,44 @@
+<svg class="z-1000  "
+     (mouseover)="isHover.set(true)"
+     (mouseout)="isHover.set(false)"
+     [class.absolute]="absolute()"
+     [style.left]="shapeInfo().x"
+     [style.top]="shapeInfo().y"
+     [attr.width]="svgWidth() + 4"
+     [attr.height]="svgHeight() + 4" >
+  <rect
+    [attr.x]="rectX()"
+    [attr.y]="rectY()"
+    [attr.rx]="shapeInfo().borderRadius"
+    [attr.ry]="shapeInfo().borderRadius"
+    [attr.width]="shapeInfo().width"
+    [attr.height]="shapeInfo().height"
+    [style.fill]="shapeInfo().color"
+    [style.stroke-width]="shapeInfo().strokeWidth"
+    [style.stroke]="shapeInfo().strokeColor"
+  />
+  <text
+    x="50%"
+    y="50%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    class="fill-black"
+  >{{ shapeInfo().text }}
+  </text>
+
+  @if (isHover() && isDisplayShape()) {
+
+    <!-- Bottom -->
+    <circle
+      class="cursor-pointer hover:fill-black stroke-black"
+      (mousedown)="circleMouseDownEvent.emit($event)"
+      (mouseover)="circleMouseOverEvent.emit($event)"
+      (mouseout)="circleMouseOutEvent.emit($event)"
+      [attr.cx]="svgWidth() / 2"
+      [attr.cy]="svgHeight() - circleRadius"
+      r="5"
+      fill="white"/>
+  }
+
+
+</svg>
