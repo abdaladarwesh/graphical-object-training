@@ -9,6 +9,15 @@ public class NTGField {
     // 1 is long 2 is string
     private int type;
     private Method setter;
+    private Method getter;
+
+    public Method getGetter() {
+        return getter;
+    }
+
+    public void setGetter(Method getter) {
+        this.getter = getter;
+    }
 
     public Method getSetter() {
         return setter;

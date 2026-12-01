@@ -39,5 +39,10 @@ public class UserOperations {
         return listOperation.save(user, User.class);
     }
 
+    @PutMapping
+    public User updateUser(@RequestBody User user) throws InvocationTargetException, NoSuchMethodException, IllegalAccessException {
+        return listOperation.update(user, User.class);
+    }
+
 
 }

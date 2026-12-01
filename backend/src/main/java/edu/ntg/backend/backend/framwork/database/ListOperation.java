@@ -42,6 +42,9 @@ public class ListOperation {
             ntgField.setSetter(
                     cls.getDeclaredMethod("set" + getMethodNameWithFirstLetterCapital(field.getName()), par)
             );
+            ntgField.setGetter(
+                    cls.getDeclaredMethod("get" + getMethodNameWithFirstLetterCapital(field.getName()))
+            );
             fields.add(ntgField);
         }
         return fields;
@@ -68,6 +71,29 @@ public class ListOperation {
         }
 
         return obj;
+
+    }
+
+    public <T> T update(T obj, Class cls) throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
+
+        NTGTable tableAnnotation = getTableAnnotation(cls);
+
+        List<NTGField> fields = getFields(cls);
+
+        String updateQuery = buildUpdateQuery(fields, obj, tableAnnotation.name());
+
+        NTGConnection connection = connectionManager.getConnection();
+        try {
+            connection.getStatement().execute(updateQuery);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            connectionManager.freeResources(connection);
+        }
+
+        return obj;
+
 
     }
 
@@ -159,6 +185,24 @@ public class ListOperation {
         return stringBuffer.toString();
     }
 
+    private String buildUpdateQuery(List<NTGField> fields, Object obj, String tableName) throws InvocationTargetException, IllegalAccessException {
+        StringBuffer query = new StringBuffer().append("UPDATE ").append(tableName).append(" SET ");
+        query.append(fields.get(0).getDbName()).append("=").append(fields.get(0).getGetter().invoke(obj));
+        for (int i = 1; i < fields.size(); i++) {
+            NTGField field = fields.get(i);
+            query.append(",");
+            query.append(field.getDbName()).append("=");
+            if (field.getType() != 1) {
+                query.append("'").append(fields.get(i).getGetter().invoke(obj)).append("'");
+            } else {
+                query.append(fields.get(i).getGetter().invoke(obj));
+            }
+        }
+
+        query.append(" WHERE id = ").append(fields.get(0).getGetter().invoke(obj));
+        return query.toString();
+    }
+
     private List<Object> getObjectFieldsValue(Object obj) throws IllegalAccessException {
         List<Object> values = new ArrayList<>();
 
@@ -180,7 +224,7 @@ public class ListOperation {
         user.setId(10);
         user.setPassword("lkjdasljd");
         user.setUserName("lkjjd");
-        listOperation.save(user, User.class);
+        listOperation.update(user, User.class);
     }
 
 }
